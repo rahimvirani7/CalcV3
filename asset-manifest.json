@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/CalcV3/static/css/main.6a445719.css",
-    "main.js": "/CalcV3/static/js/main.f7e07188.js",
+    "main.css": "/CalcV3/static/css/main.1b9dc73e.css",
+    "main.js": "/CalcV3/static/js/main.99061f1d.js",
     "static/media/USD.png": "/CalcV3/static/media/USD.103dcf439b035f0f509f.png",
     "index.html": "/CalcV3/index.html",
-    "main.6a445719.css.map": "/CalcV3/static/css/main.6a445719.css.map",
-    "main.f7e07188.js.map": "/CalcV3/static/js/main.f7e07188.js.map"
+    "main.1b9dc73e.css.map": "/CalcV3/static/css/main.1b9dc73e.css.map",
+    "main.99061f1d.js.map": "/CalcV3/static/js/main.99061f1d.js.map"
   },
   "entrypoints": [
-    "static/css/main.6a445719.css",
-    "static/js/main.f7e07188.js"
+    "static/css/main.1b9dc73e.css",
+    "static/js/main.99061f1d.js"
   ]
 }
