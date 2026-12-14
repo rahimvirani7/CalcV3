@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { convertToCurrency, ozInGrams } from "./App";
 
-const FormType3 = ({ className, weight, setWeight, spot, setSpot }) => {
+const FormType3 = ({ className, weight, setWeight, spot, setSpot, bbpercent }) => {
   const buyBack = spot * weight;
 
   return (
@@ -38,6 +37,10 @@ const FormType3 = ({ className, weight, setWeight, spot, setSpot }) => {
           <p className="muted">
             <b>Pay</b> @ ${spot ? convertToCurrency(spot / ozInGrams) : "0.00"}
             /gram
+          </p>
+          <p className="muted">
+           Buy Back/oz.: <span className="green">{spot ? `$${convertToCurrency(spot)}` : "Waiting..."}</span> @{" "}
+            {bbpercent ? `${bbpercent * 100}%` : "0%"}
           </p>
         </div>
       </div>

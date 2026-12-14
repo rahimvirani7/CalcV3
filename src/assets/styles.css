@@ -12,20 +12,21 @@ body {
   display: block;
 }
 
+.green {
+  color: #1e9301;
+}
+
+.red {
+  color: #cf1c0c;
+}
+
 .top-text {
   font-weight: bold;
   margin-bottom: 0.25rem;
 
   span {
     font-weight: normal;
-
-    &:first-of-type b {
-      color: #cf1c0c;
-    }
-
-    &:last-of-type b {
-      color: #1e9301;
-    }
+    margin-left: 0.5rem;
   }
 }
 

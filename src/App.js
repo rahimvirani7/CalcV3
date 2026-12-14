@@ -84,7 +84,6 @@ export default function App() {
   const [weightInOz, setWeightInOz] = useState(0); // Separate state for FormType2
   const [asking, setAsking] = useState(""); // Shared asking value (Buying tab)
   const [goldAskValue, setGoldAskValue] = useState(null);
-  const [goldBidValue, setGoldBidValue] = useState(null);
   const [currency, setCurrency] = useState(() => {
     return localStorage.getItem("currency") || "CAD";
   });
@@ -162,7 +161,6 @@ export default function App() {
         if (!isMounted) return;
 
         setGoldAskValue(data[currencyKey].ask.gold);
-        setGoldBidValue(data[currencyKey].bid.gold);
         setSpot(data[currencyKey].ask.gold); // set spot input value
         setBidSpot(
           Number((data[currencyKey].bid.gold * buyBackPercentValue).toFixed(2)),
@@ -195,16 +193,9 @@ export default function App() {
       <div className="top-text">
         <b>Gold ({currency}) </b>
         <span>
-          <b>Spot: </b>
+          <b className="red">Spot: </b>
           {goldAskValue
             ? `$${convertToCurrency(goldAskValue)}`
-            : "Waiting..."}{" "}
-        </span>
-        |{" "}
-        <span>
-          <b>BB: </b>
-          {goldBidValue
-            ? `$${convertToCurrency(goldBidValue * buyBackPercentValue)}`
             : "Waiting..."}{" "}
         </span>
         <button
@@ -290,6 +281,7 @@ export default function App() {
             setSpot={setBidSpot}
             weight={weightInOz}
             setWeight={setWeightInOz}
+            bbpercent={buyBackPercentValue}
           />
         </CustomTabPanel>
         <CustomTabPanel value={selectedTab} index={3}>
