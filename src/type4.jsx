@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { convertToCurrency } from "./App";
-import { Checkbox, Button } from "@mui/material";
-import PanToolAltIcon from "@mui/icons-material/PanToolAlt";
+import { useState } from 'react';
+import { convertToCurrency } from './App';
+import { Checkbox, Button } from '@mui/material';
+import PanToolAltIcon from '@mui/icons-material/PanToolAlt';
 
 /**
  * Work out every dollar figure the auction tab needs from the raw inputs.
@@ -66,8 +66,8 @@ const getAuctionNumbers = ({
 /** Renders one "bid + fees = total" summary line used by both sections. */
 const BreakdownLine = ({ bid, fees, total, bidClassName, caption, testId }) => (
   <div data-testid={testId}>
-    <p className="mb-0">
-      <b className="value">
+    <p className='mb-0'>
+      <b className='value'>
         <span className={bidClassName} data-testid={`${testId}-bid`}>
           {`$${convertToCurrency(bid)}`}
         </span>
@@ -76,16 +76,22 @@ const BreakdownLine = ({ bid, fees, total, bidClassName, caption, testId }) => (
           {`$${convertToCurrency(fees)}`}
         </span>
         &nbsp;=&nbsp;
-        <span className="keep-together" data-testid={`${testId}-total`}>
+        <span className='keep-together' data-testid={`${testId}-total`}>
           {`$${convertToCurrency(total)}`}
         </span>
-        <span className="muted mt-0 mb-0">{caption}</span>
+        <span className='muted mt-0 mb-0'>{caption}</span>
       </b>
     </p>
   </div>
 );
 
-const AuctionBidForm = ({ className, spot, weight, setWeight, onShowInBuying }) => {
+const AuctionBidForm = ({
+  className,
+  spot,
+  weight,
+  setWeight,
+  onShowInBuying,
+}) => {
   const [buyerPremiumPercentage, setBuyerPremiumPercentage] = useState(0);
   const [otherExpenses, setOtherExpenses] = useState(0);
   const [showCustomBid, setShowCustomBid] = useState(false);
@@ -109,101 +115,104 @@ const AuctionBidForm = ({ className, spot, weight, setWeight, onShowInBuying }) 
 
   // Nothing is meaningful until we know both the spot price and the weight
   const hasSpotAndWeight = Boolean(weight && spot);
-  const showCustomResult = Boolean(customBidValue) && buyerPremiumPercentage > 0;
+  const showCustomResult =
+    Boolean(customBidValue) && buyerPremiumPercentage > 0;
 
   return (
-    <section className={className} data-testid="auction-bid-form">
+    <section className={className} data-testid='auction-bid-form'>
       <h1>Auction Bid Calculator</h1>
 
       {/* ---- Inputs: weight, premium %, and any extra expenses ---- */}
-      <div className="form" data-testid="auction-inputs">
-        <div className="inputGroup">
-          <div className="label">Gold Weight (oz.)</div>
+      <div className='form' data-testid='auction-inputs'>
+        <div className='inputGroup'>
+          <div className='label'>Gold Weight (oz.)</div>
           <input
-            value={weight ?? ""}
+            value={weight ?? ''}
             onChange={(e) => setWeight(e.target.value)}
-            type="number"
-            data-testid="auction-weight-input"
+            type='number'
+            data-testid='auction-weight-input'
           />
         </div>
 
-        <div className="inputGroup">
-          <div className="label">Buyer's Premium %</div>
-          <div className={`percentInput ${buyerPremiumPercentage ? "hasValue" : ""}`}>
+        <div className='inputGroup'>
+          <div className='label'>Buyer's Premium %</div>
+          <div
+            className={`percentInput ${buyerPremiumPercentage ? 'hasValue' : ''}`}
+          >
             <input
               onChange={(e) => setBuyerPremiumPercentage(e.target.value)}
-              type="number"
-              data-testid="auction-premium-input"
+              type='number'
+              data-testid='auction-premium-input'
             />
           </div>
         </div>
 
-        <div className="inputGroup">
-          <div className="label">Other Expenses</div>
-          <div className={`moneyInput ${otherExpenses ? "hasValue" : ""}`}>
+        <div className='inputGroup'>
+          <div className='label'>Other Expenses</div>
+          <div className={`moneyInput ${otherExpenses ? 'hasValue' : ''}`}>
             <input
               onChange={(e) => setOtherExpenses(e.target.value)}
-              type="number"
-              data-testid="auction-expenses-input"
+              type='number'
+              data-testid='auction-expenses-input'
             />
           </div>
         </div>
       </div>
 
       {/* ---- Suggested bid: how high you can bid and still break even ---- */}
-      <div className="result mb-2">
+      <div className='result mb-2'>
         <BreakdownLine
-          testId="auction-suggested-result"
+          testId='auction-suggested-result'
           bid={hasSpotAndWeight ? suggestedBid : 0}
           fees={suggestedFees}
           total={suggestedTotal}
-          bidClassName="bidAmount"
+          bidClassName='bidAmount'
           caption={
             <>
-              <span className="bidAmount">bid amount</span> + fees = coin spot
+              <span className='bidAmount'>bid amount</span> + fees = coin spot
             </>
           }
         />
       </div>
 
       {/* ---- Optional custom bid: what a bid you type actually costs ---- */}
-      <div className="form" data-testid="auction-custom-bid-section">
+      <div className='form' data-testid='auction-custom-bid-section'>
         <Checkbox
           sx={{ p: 0, mr: 2 }}
-          size="small"
-          color="error"
+          size='small'
+          color='error'
           checked={showCustomBid}
           onChange={(e) => setShowCustomBid(e.target.checked)}
-          data-testid="auction-custom-bid-toggle"
+          data-testid='auction-custom-bid-toggle'
         />
         {showCustomBid && (
           <>
-            <div className="inputGroup">
-              <div className="label">Custom Bid</div>
-              <div className={`moneyInput ${customBidValue ? "hasValue" : ""}`}>
+            <div className='inputGroup'>
+              <div className='label'>Custom Bid</div>
+              <div className={`moneyInput ${customBidValue ? 'hasValue' : ''}`}>
                 <input
                   onChange={(e) => setCustomBidValue(e.target.value)}
-                  type="number"
-                  data-testid="auction-custom-bid-input"
+                  type='number'
+                  data-testid='auction-custom-bid-input'
                 />
               </div>
             </div>
 
             {showCustomResult ? (
-              <div className="result text-center">
+              <div className='result text-center'>
                 <BreakdownLine
-                  testId="auction-custom-result"
+                  testId='auction-custom-result'
                   bid={hasSpotAndWeight ? customBid : 0}
                   fees={customFees}
                   total={customTotal}
-                  caption="custom bid + fees = total paying"
+                  caption='custom bid + fees = total paying'
                 />
                 <Button
-                  sx={{ textTransform: "lowercase" }}
-                  className="btn-copy"
+                  sx={{ textTransform: 'lowercase' }}
+                  className='btn-copy'
                   endIcon={<PanToolAltIcon />}
                   onClick={() => onShowInBuying(customTotal)}
-                  data-testid="auction-show-in-buying-btn"
+                  data-testid='auction-show-in-buying-btn'
                 >
                   show in buying
                 </Button>

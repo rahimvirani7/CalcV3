@@ -1,6 +1,6 @@
-import { convertToCurrency, ozInGrams } from "./App";
-import PanToolAltIcon from "@mui/icons-material/PanToolAlt";
-import { Button, Checkbox } from "@mui/material";
+import { convertToCurrency, ozInGrams } from './App';
+import PanToolAltIcon from '@mui/icons-material/PanToolAlt';
+import { Button, Checkbox } from '@mui/material';
 
 const FormType1 = ({
   className,
@@ -19,50 +19,50 @@ const FormType1 = ({
   return (
     <section className={className}>
       <h1>Value Calculator</h1>
-      <div className="form">
-        <div className="inputGroup">
-          <div className="label">Gram Weight</div>
+      <div className='form'>
+        <div className='inputGroup'>
+          <div className='label'>Gram Weight</div>
           <input
             onChange={(e) => setWeight(e.target.value / ozInGrams)}
-            type="number"
+            type='number'
           />
         </div>
-        <div className="inputGroup">
-          <div className="label">Purity (0.xx)</div>
-          <input type="number" onChange={(e) => setPurity(e.target.value)} />
+        <div className='inputGroup'>
+          <div className='label'>Purity (0.xx)</div>
+          <input type='number' onChange={(e) => setPurity(e.target.value)} />
         </div>
-        <div className="inputGroup">
+        <div className='inputGroup'>
           <Checkbox
-            size="small"
-            color="error"
+            size='small'
+            color='error'
             checked={enableSpotEdit}
             onChange={(e) => {
               setEnableSpotEdit(e.target.checked);
             }}
           />
-          <div className="label">Spot ($/oz.)</div>
+          <div className='label'>Spot ($/oz.)</div>
           <input
-            type="number"
+            type='number'
             disabled={!enableSpotEdit}
             onChange={(e) => setSpot(e.target.value)}
             value={spot}
           />
         </div>
       </div>
-      <div className="result">
+      <div className='result'>
         <p>
-          Value is{" "}
-          <b className="value">${convertToCurrency(pmWeight * spot)}</b>
-          <span className="muted">
+          Value is{' '}
+          <b className='value'>${convertToCurrency(pmWeight * spot)}</b>
+          <span className='muted'>
             @ ${convertToCurrency(spot / ozInGrams)}/gram
           </span>
         </p>
-        <p className="mb-0">
-          AGW is <b className="weight">{pmWeight}</b> oz.
+        <p className='mb-0'>
+          AGW is <b className='weight'>{pmWeight}</b> oz.
         </p>
         <Button
-          sx={{ textTransform: "lowercase" }}
-          className="btn-copy"
+          sx={{ textTransform: 'lowercase' }}
+          className='btn-copy'
           endIcon={<PanToolAltIcon />}
           onClick={onCopyWeight}
         >
